@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Map to Our Love Story — Rightman & Patience</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #0a0806;
+    --gold:      #c9a96e;
+    --gold-pale: #e8d5b0;
+    --rose:      #8b3a3a;
+    --cream:     #f5efe6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    font-family: 'EB Garamond', serif;
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─────────────────────────────────────
+     EMBED BLOCK 1 — OPENING TITLE
+  ───────────────────────────────────── */
+  .opening {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .opening::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139,58,58,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(201,169,110,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Film grain */
+  .opening::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .main-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(10px, 1.1vw, 13px);
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards 0.3s;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vline {
+    width: 1px;
+    height: 55px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.7s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 9vw, 118px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1.4s ease forwards 1s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .names .amp {
+    display: block;
+    font-size: 0.45em;
+    color: var(--gold);
+    margin: 0.25em 0;
+    font-style: normal;
+  }
+
+  .tagline {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(15px, 1.8vw, 20px);
+    font-style: italic;
+    color: rgba(245,239,230,0.45);
+    letter-spacing: 0.2em;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards 1.8s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 2.8s;
+    z-index: 1;
+  }
+
+  .scroll-cue span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    color: rgba(201,169,110,0.45);
+    text-transform: uppercase;
+  }
+
+  .scroll-cue .tick {
+    width: 1px;
+    height: 45px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ─────────────────────────────────────
+     EMBED BLOCK 2 — HOOK + INTRO
+  ───────────────────────────────────── */
+  .hook-block {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6rem 2.5rem;
+    text-align: center;
+  }
+
+  .hook-block .hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.8vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .hook-block .hook em {
+    color: var(--gold-pale);
+    font-style: normal;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 1px;
+  }
+  .ornament::before { background: linear-gradient(to right, transparent, var(--gold)); }
+  .ornament::after  { background: linear-gradient(to left,  transparent, var(--gold)); }
+
+  .ornament svg { width: 16px; height: 16px; fill: var(--gold); opacity: 0.7; }
+
+  .hook-block .intro {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(17px, 2vw, 21px);
+    font-style: italic;
+    color: rgba(245,239,230,0.72);
+    line-height: 2;
+  }
+
+  .hook-block .intro strong {
+    font-style: normal;
+    color: var(--gold-pale);
+    font-weight: 400;
+  }
+
+  .hook-block .names-reveal {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-style: italic;
+    color: var(--cream);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .hook-block .names-line {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: rgba(201,169,110,0.55);
+    text-transform: uppercase;
+  }
+
+  /* ─────────────────────────────────────
+     CHAPTER HEADER
+  ───────────────────────────────────── */
+  .chapter {
+    position: relative;
+    width: 100%;
+    padding: 5rem 2rem;
+    text-align: center;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .chapter::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,58,58,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .chapter-num {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .chapter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .chapter .loc {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: rgba(201,169,110,0.55);
+    text-transform: uppercase;
+  }
+
+  /* ─────────────────────────────────────
+     DATE MARKER
+  ───────────────────────────────────── */
+  .date-marker {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .date-marker .ln { flex: 1; height: 1px; }
+  .date-marker .ln.l { background: linear-gradient(to right, transparent, rgba(201,169,110,0.35)); }
+  .date-marker .ln.r { background: linear-gradient(to left,  transparent, rgba(201,169,110,0.35)); }
+
+  .date-marker span {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─────────────────────────────────────
+     STORY TEXT
+  ───────────────────────────────────── */
+  .story {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .story p {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(17px, 2vw, 21px);
+    font-style: italic;
+    color: rgba(245,239,230,0.78);
+    line-height: 1.95;
+  }
+
+  .story .pull {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-pale);
+    line-height: 1.55;
+    position: relative;
+    padding: 1.5rem 0;
+  }
+
+  /* ─────────────────────────────────────
+     PHOTO MOMENT
+  ───────────────────────────────────── */
+  .photo-moment {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 2rem 0;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(0.2) contrast(1.05) brightness(0.9);
+    display: block;
+  }
+
+  /* Letterbox bars */
+  .photo-frame::before,
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 72px;
+    background: var(--ink);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .photo-frame::before { top: 0; }
+  .photo-frame::after  { bottom: 0; }
+
+  .corner {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    z-index: 3;
+  }
+  .corner.tl { top: 80px;    left: 18px;  border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner.tr { top: 80px;    right: 18px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+  .corner.bl { bottom: 80px; left: 18px;  border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .corner.br { bottom: 80px; right: 18px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+  .photo-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 1.2rem 0 0;
+  }
+
+  .photo-caption .cl { flex: 1; height: 1px; }
+  .photo-caption .cl.l { background: linear-gradient(to right, transparent, rgba(201,169,110,0.3)); }
+  .photo-caption .cl.r { background: linear-gradient(to left,  transparent, rgba(201,169,110,0.3)); }
+
+  .photo-caption span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─────────────────────────────────────
+     VENUE MAP
+  ───────────────────────────────────── */
+  .venue {
+    width: 100%;
+    padding: 2rem;
+    background: var(--ink);
+  }
+
+  .venue-label {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .venue-label .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .venue-label h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+  }
+
+  .venue-label .vdate {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: rgba(201,169,110,0.55);
+    margin-top: 0.8rem;
+    display: block;
+  }
+
+  .map-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border: 1px solid rgba(201,169,110,0.18);
+  }
+
+  .map-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(139,90,43,0.07);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    filter: sepia(0.4) contrast(0.92) brightness(0.82);
+  }
+
+  .venue-address {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(245,239,230,0.45);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─────────────────────────────────────
+     RSVP BLOCK
+  ───────────────────────────────────── */
+  .rsvp-intro {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .rsvp-intro .rsvp-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2rem;
+  }
+
+  .rsvp-intro .rsvp-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+
+  .rsvp-intro .rsvp-body {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(17px, 2vw, 20px);
+    font-style: italic;
+    color: rgba(245,239,230,0.65);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .rsvp-intro .rsvp-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2rem;
+  }
+
+  .survey-wrap {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+    aspect-ratio: 4/3;
+  }
+
+  .survey-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+
+  /* ─────────────────────────────────────
+     FINALE
+  ───────────────────────────────────── */
+  .finale {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .finale::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,169,110,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .rings {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .rings span {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.07);
+    transform: translate(-50%, -50%);
+    animation: ringPulse 6s ease-in-out infinite;
+  }
+
+  .rings span:nth-child(1) { width: 280px; height: 280px; animation-delay: 0s; }
+  .rings span:nth-child(2) { width: 480px; height: 480px; animation-delay: 1.5s; }
+  .rings span:nth-child(3) { width: 680px; height: 680px; animation-delay: 3s; }
+
+  .finale .f-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .finale h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 96px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .finale .f-date {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 1.5vw, 16px);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .finale .f-verse {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-style: italic;
+    color: rgba(245,239,230,0.45);
+    max-width: 480px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─────────────────────────────────────
+     ANIMATIONS
+  ───────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
+    50%       { opacity: 0.55; transform: translate(-50%, -50%) scale(1.03); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 1 — OPENING TITLE
+     ArcGIS: Insert > HTML > paste this entire section
+══════════════════════════════════════════════════ -->
+<section class="opening">
+  <div class="main-title">A Map to Our Love Story</div>
+  <div class="vline"></div>
+  <div class="names">
+    Rightman
+    <span class="amp">&</span>
+    Patience
+  </div>
+  <div class="tagline">The places that made us</div>
+  <div class="scroll-cue">
+    <span>Begin</span>
+    <div class="tick"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 2 — HOOK & INTRODUCTION
+══════════════════════════════════════════════════ -->
+<div class="hook-block">
+
+  <div class="hook">
+    Every great love has coordinates.<br>
+    <em>A first look. A first laugh.</em><br>
+    A question asked on trembling ground.<br>
+    This is the map of theirs.
+  </div>
+
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+
+  <div class="intro">
+    <p>They did not plan to fall in love.<br>
+    Most people don't.<br>
+    It happened the way seasons change —<br>
+    <em>gradually, then all at once.</em></p>
+  </div>
+
+  <div class="names-reveal">Rightman &amp; Patience.</div>
+  <div class="names-line">Even their names knew before they did.</div>
+
+  <div class="ornament" style="margin-top:2.5rem;">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+
+  <div class="intro">
+    <p>This map is not just geography.<br>
+    It is <em>memory made visible.</em><br>
+    Every pin, a heartbeat.<br>
+    Every place, a page of something<br>
+    neither of them could have written alone.</p>
+
+    <br>
+
+    <p>And at the end of every road they walked together,<br>
+    there was only one question left.<br>
+    <em>The answer was always yes.</em></p>
+
+    <br>
+
+    <p>They decided to tie the knot —<br>
+    to fulfil nature's oldest promise.<br>
+    And they would gladly have you witness their forever.</p>
+
+    <br>
+
+    <p><strong>Walk with them.<br>
+    From the first hello — to forever.</strong></p>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 3 — CHAPTER I DATE MARKER
+══════════════════════════════════════════════════ -->
+<div class="date-marker">
+  <div class="ln l"></div>
+  <span>Chapter I · Where It Began</span>
+  <div class="ln r"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 4 — CHAPTER I HEADER
+     ★ Update title, chapter name & location
+══════════════════════════════════════════════════ -->
+<section class="chapter">
+  <span class="chapter-num">Chapter One</span>
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+  <!-- ★ REPLACE with their real "where they met" details -->
+  <h2>The First Hello</h2>
+  <div class="loc">📍 ADD LOCATION HERE</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 5 — CHAPTER I STORY TEXT
+     ★ Replace with their real story
+══════════════════════════════════════════════════ -->
+<div class="story">
+  <!-- ★ REPLACE with their real "how they met" story -->
+  <p>It was an ordinary day that refused to stay ordinary. Two strangers. One moment. The kind that quietly rearranges everything.</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 6 — CHAPTER II DATE MARKER
+══════════════════════════════════════════════════ -->
+<div class="date-marker">
+  <div class="ln l"></div>
+  <span>Chapter II · The Proposal</span>
+  <div class="ln r"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 7 — PROPOSAL CHAPTER HEADER
+     ★ Update location
+══════════════════════════════════════════════════ -->
+<section class="chapter">
+  <span class="chapter-num">Chapter Two</span>
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+  <h2>The Question</h2>
+  <!-- ★ REPLACE with real proposal location -->
+  <div class="loc">📍 ADD PROPOSAL LOCATION HERE</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 8 — PROPOSAL STORY
+══════════════════════════════════════════════════ -->
+<div class="story">
+  <!-- ★ REPLACE with their real proposal story -->
+  <p>He had been carrying the question for weeks. When the moment came, the words were quiet — the way the most important things always are.</p>
+  <br>
+  <div class="pull">She said yes before he finished asking.</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 9 — PROPOSAL PHOTO
+     ★ Upload PNG to ArcGIS Online > Content > Add Item
+       Copy the file URL and paste into src below
+══════════════════════════════════════════════════ -->
+<div class="photo-moment">
+  <div class="photo-frame">
+    <!-- ★ REPLACE src WITH YOUR PROPOSAL PHOTO URL -->
+    <img src="YOUR_PROPOSAL_PHOTO.png" alt="The Proposal" />
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+  <div class="photo-caption">
+    <div class="cl l"></div>
+    <!-- ★ REPLACE with real location & date -->
+    <span>The Proposal · Location · Date</span>
+    <div class="cl r"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 10 — CHAPTER III DATE MARKER
+══════════════════════════════════════════════════ -->
+<div class="date-marker">
+  <div class="ln l"></div>
+  <span>Chapter III · Made It Official</span>
+  <div class="ln r"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 11 — CIVIL CEREMONY CHAPTER HEADER
+     ★ Update location
+══════════════════════════════════════════════════ -->
+<section class="chapter">
+  <span class="chapter-num">Chapter Three</span>
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+  <h2>Signed & Sealed</h2>
+  <!-- ★ REPLACE with real civil ceremony location -->
+  <div class="loc">📍 ADD CIVIL CEREMONY LOCATION HERE</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 12 — CIVIL STORY
+══════════════════════════════════════════════════ -->
+<div class="story">
+  <!-- ★ REPLACE with their civil ceremony story -->
+  <p>Before the celebration, there was the quiet act of choosing — pen to paper, name beside name. The law caught up with what their hearts already knew.</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 13 — CIVIL PHOTO
+     ★ Upload PNG to ArcGIS Online > Content > Add Item
+       Copy the file URL and paste into src below
+══════════════════════════════════════════════════ -->
+<div class="photo-moment">
+  <div class="photo-frame">
+    <!-- ★ REPLACE src WITH YOUR CIVIL CEREMONY PHOTO URL -->
+    <img src="YOUR_CIVIL_PHOTO.png" alt="Civil Ceremony" />
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+  <div class="photo-caption">
+    <div class="cl l"></div>
+    <!-- ★ REPLACE with real location & date -->
+    <span>Civil Ceremony · Location · Date</span>
+    <div class="cl r"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 14 — WEDDING DAY DATE MARKER
+══════════════════════════════════════════════════ -->
+<div class="date-marker">
+  <div class="ln l"></div>
+  <span>The Day · 1st July 2025</span>
+  <div class="ln r"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 15 — WEDDING DAY CHAPTER HEADER
+══════════════════════════════════════════════════ -->
+<section class="chapter">
+  <span class="chapter-num">Chapter Four</span>
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+  <h2>The Day We Chose</h2>
+  <div class="loc">📍 Green Jade Garden, Rebero · Kigali</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 16 — WEDDING VENUE MAP
+     TWO OPTIONS:
+     A) ArcGIS WebMap: Share > Embed > copy iframe src
+     B) Google Maps: Share > Embed a map > copy src
+══════════════════════════════════════════════════ -->
+<div class="venue">
+  <div class="venue-label">
+    <span class="eyebrow">Where it all comes together</span>
+    <h3>Green Jade Garden</h3>
+    <span class="vdate">Tuesday · 1st July 2025 · Rebero, Kigali</span>
+  </div>
+
+  <div class="map-wrap">
+    <!--
+      ★ PASTE YOUR MAP EMBED URL BELOW
+        ArcGIS: go to your webmap > Share > Embed in website > copy src
+        Google: google.com/maps > share > Embed a map > copy src
+    -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.4567!2d30.0892!3d-1.9706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca7b9b9b9b9b9%3A0x1234567890abcdef!2sRebero%2C%20Kigali%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1234567890"
+      allowfullscreen
+      loading="lazy"
+      title="Green Jade Garden, Rebero · Kigali">
+    </iframe>
+  </div>
+
+  <p class="venue-address">Green Jade Garden · Rebero Hill, Kigali, Rwanda</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 17 — RSVP INVITATION TEXT
+══════════════════════════════════════════════════ -->
+<div class="rsvp-intro">
+  <span class="rsvp-eyebrow">Your presence</span>
+  <div class="rsvp-headline">
+    The places have been walked.<br>
+    The story has been told.<br>
+    <em>All that remains — is you.</em>
+  </div>
+  <div class="rsvp-body">
+    Rightman &amp; Patience would be honoured<br>
+    to have you present as they step into forever.<br><br>
+    <em>Your presence is the greatest gift.</em>
+  </div>
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+  </div>
+  <span class="rsvp-cta">Kindly fill in the form below &amp; reserve your place in their story</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 18 — SURVEY123 RSVP FORM
+     ★ Go to Survey123 website > Share > Embed
+       Copy the iframe src and paste below
+══════════════════════════════════════════════════ -->
+<div class="survey-wrap">
+  <!--
+    ★ PASTE YOUR SURVEY123 EMBED URL BELOW
+      survey123.arcgis.com > your survey > Share > Embed
+      Copy the src from the iframe code provided
+  -->
+  <iframe
+    src="YOUR_SURVEY123_EMBED_URL_HERE"
+    allowfullscreen
+    title="RSVP — Rightman & Patience">
+  </iframe>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     EMBED BLOCK 19 — FINALE
+══════════════════════════════════════════════════ -->
+<section class="finale">
+  <div class="rings">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="f-label">And so it begins</div>
+  <h2>Forever<br>Starts Here</h2>
+  <div class="f-date">1st July 2025 · Rebero, Kigali</div>
+  <p class="f-verse">
+    Every place on this map is a page.<br>
+    Every page, a reason.<br>
+    Every reason — <em>you.</em>
+  </p>
+</section>
+
+
+<!--
+═══════════════════════════════════════════════════════
+  ARCGIS STORYMAP THEME EDITOR — CUSTOM CSS
+  Copy the block below into:
+  Theme Editor > Customize > Advanced > Custom CSS
+═══════════════════════════════════════════════════════
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Cinzel:wght@400&family=EB+Garamond:ital@1&display=swap');
+
+.s-body { background-color: #0a0806 !important; }
+.s-nav  { background: rgba(10,8,6,0.96) !important; border-bottom: 1px solid rgba(201,169,110,0.2) !important; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif !important; font-style: italic !important; font-weight: 300 !important; color: #f5efe6 !important; }
+.s-body p  { font-family: 'EB Garamond', serif !important; font-size: 19px !important; line-height: 1.9 !important; color: rgba(245,239,230,0.78) !important; }
+.story-slide__content { background: rgba(10,8,6,0.88) !important; }
+
+═══════════════════════════════════════════════════════
+-->
+
+</body>
+</html>
