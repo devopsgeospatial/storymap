@@ -7,11 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink:       #0a0806;
-    --gold:      #c9a96e;
-    --gold-pale: #e8d5b0;
-    --rose:      #8b3a3a;
-    --cream:     #f5efe6;
+    --ink:       #071410;
+    --gold:      #4ade80;
+    --gold-pale: #a7f3d0;
+    --rose:      #166534;
+    --cream:     #ffffff;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,8 +45,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139,58,58,0.15) 0%, transparent 70%),
-      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(201,169,110,0.07) 0%, transparent 60%);
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(22,101,52,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(74,222,128,0.07) 0%, transparent 60%);
     pointer-events: none;
   }
 
@@ -109,7 +109,7 @@
     font-family: 'EB Garamond', serif;
     font-size: clamp(15px, 1.8vw, 20px);
     font-style: italic;
-    color: rgba(245,239,230,0.45);
+    color: rgba(255,255,255,0.45);
     letter-spacing: 0.2em;
     margin-top: 3rem;
     opacity: 0;
@@ -136,7 +136,7 @@
     font-family: 'Cinzel', serif;
     font-size: 9px;
     letter-spacing: 0.45em;
-    color: rgba(201,169,110,0.45);
+    color: rgba(74,222,128,0.45);
     text-transform: uppercase;
   }
 
@@ -196,7 +196,7 @@
     font-family: 'EB Garamond', serif;
     font-size: clamp(17px, 2vw, 21px);
     font-style: italic;
-    color: rgba(245,239,230,0.72);
+    color: rgba(255,255,255,0.72);
     line-height: 2;
   }
 
@@ -218,7 +218,7 @@
     font-family: 'Cinzel', serif;
     font-size: 11px;
     letter-spacing: 0.4em;
-    color: rgba(201,169,110,0.55);
+    color: rgba(74,222,128,0.55);
     text-transform: uppercase;
   }
 
@@ -241,7 +241,7 @@
     transform: translate(-50%, -50%);
     width: 350px; height: 350px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(139,58,58,0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(22,101,52,0.1) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -269,7 +269,7 @@
     font-family: 'Cinzel', serif;
     font-size: 10px;
     letter-spacing: 0.5em;
-    color: rgba(201,169,110,0.55);
+    color: rgba(74,222,128,0.55);
     text-transform: uppercase;
   }
 
@@ -286,8 +286,8 @@
   }
 
   .date-marker .ln { flex: 1; height: 1px; }
-  .date-marker .ln.l { background: linear-gradient(to right, transparent, rgba(201,169,110,0.35)); }
-  .date-marker .ln.r { background: linear-gradient(to left,  transparent, rgba(201,169,110,0.35)); }
+  .date-marker .ln.l { background: linear-gradient(to right, transparent, rgba(74,222,128,0.35)); }
+  .date-marker .ln.r { background: linear-gradient(to left,  transparent, rgba(74,222,128,0.35)); }
 
   .date-marker span {
     font-family: 'Cinzel', serif;
@@ -312,7 +312,7 @@
     font-family: 'EB Garamond', serif;
     font-size: clamp(17px, 2vw, 21px);
     font-style: italic;
-    color: rgba(245,239,230,0.78);
+    color: rgba(255,255,255,0.78);
     line-height: 1.95;
   }
 
@@ -387,8 +387,8 @@
   }
 
   .photo-caption .cl { flex: 1; height: 1px; }
-  .photo-caption .cl.l { background: linear-gradient(to right, transparent, rgba(201,169,110,0.3)); }
-  .photo-caption .cl.r { background: linear-gradient(to left,  transparent, rgba(201,169,110,0.3)); }
+  .photo-caption .cl.l { background: linear-gradient(to right, transparent, rgba(74,222,128,0.3)); }
+  .photo-caption .cl.r { background: linear-gradient(to left,  transparent, rgba(74,222,128,0.3)); }
 
   .photo-caption span {
     font-family: 'Cinzel', serif;
@@ -435,7 +435,7 @@
     font-family: 'Cinzel', serif;
     font-size: 11px;
     letter-spacing: 0.4em;
-    color: rgba(201,169,110,0.55);
+    color: rgba(74,222,128,0.55);
     margin-top: 0.8rem;
     display: block;
   }
@@ -447,14 +447,14 @@
     margin: 0 auto;
     aspect-ratio: 16/9;
     overflow: hidden;
-    border: 1px solid rgba(201,169,110,0.18);
+    border: 1px solid rgba(74,222,128,0.18);
   }
 
   .map-wrap::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(139,90,43,0.07);
+    background: rgba(7,20,16,0.07);
     mix-blend-mode: multiply;
     pointer-events: none;
     z-index: 1;
@@ -474,7 +474,7 @@
     font-family: 'EB Garamond', serif;
     font-size: 16px;
     font-style: italic;
-    color: rgba(245,239,230,0.45);
+    color: rgba(255,255,255,0.45);
     letter-spacing: 0.1em;
   }
 
@@ -512,7 +512,7 @@
     font-family: 'EB Garamond', serif;
     font-size: clamp(17px, 2vw, 20px);
     font-style: italic;
-    color: rgba(245,239,230,0.65);
+    color: rgba(255,255,255,0.65);
     line-height: 1.9;
     margin-bottom: 1.5rem;
   }
@@ -540,7 +540,7 @@
     height: 100%;
     border: none;
     display: block;
-    border: 1px solid rgba(201,169,110,0.15);
+    border: 1px solid rgba(74,222,128,0.15);
   }
 
   /* ─────────────────────────────────────
@@ -564,7 +564,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,169,110,0.05) 0%, transparent 70%);
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(74,222,128,0.05) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -578,7 +578,7 @@
   .rings span {
     position: absolute;
     border-radius: 50%;
-    border: 1px solid rgba(201,169,110,0.07);
+    border: 1px solid rgba(74,222,128,0.07);
     transform: translate(-50%, -50%);
     animation: ringPulse 6s ease-in-out infinite;
   }
@@ -624,7 +624,7 @@
     font-family: 'EB Garamond', serif;
     font-size: clamp(16px, 1.8vw, 20px);
     font-style: italic;
-    color: rgba(245,239,230,0.45);
+    color: rgba(255,255,255,0.45);
     max-width: 480px;
     line-height: 1.9;
     position: relative;
@@ -1006,9 +1006,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Cinzel:wght@400&family=EB+Garamond:ital@1&display=swap');
 
 .s-body { background-color: #0a0806 !important; }
-.s-nav  { background: rgba(10,8,6,0.96) !important; border-bottom: 1px solid rgba(201,169,110,0.2) !important; }
+.s-nav  { background: rgba(10,8,6,0.96) !important; border-bottom: 1px solid rgba(74,222,128,0.2) !important; }
 h1, h2, h3 { font-family: 'Cormorant Garamond', serif !important; font-style: italic !important; font-weight: 300 !important; color: #f5efe6 !important; }
-.s-body p  { font-family: 'EB Garamond', serif !important; font-size: 19px !important; line-height: 1.9 !important; color: rgba(245,239,230,0.78) !important; }
+.s-body p  { font-family: 'EB Garamond', serif !important; font-size: 19px !important; line-height: 1.9 !important; color: rgba(255,255,255,0.78) !important; }
 .story-slide__content { background: rgba(10,8,6,0.88) !important; }
 
 ═══════════════════════════════════════════════════════
